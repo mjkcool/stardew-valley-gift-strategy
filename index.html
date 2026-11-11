@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eee5db">
+  <meta name="description" content="Stardew Valley Gift Strategies">
+  <title>Stardew Valley Gift Strategies</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      color: #4e4034;
+      background: #f6f2ed;
+      --line: #ded3c6;
+      --accent: #816247;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    button { font: inherit; }
+    [hidden] { display: none !important; }
+
+    .site {
+      width: min(1120px, calc(100% - 64px));
+      margin: 40px auto 24px;
+    }
+
+    .site-header {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    h1 { margin: 0; font-size: 19px; font-weight: 650; letter-spacing: -.6px; }
+    .site-header span { color: #77685a; font-size: 12px; }
+
+    .language { position: relative; margin-left: auto; align-self: center; }
+    .language summary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 4px;
+      color: #5d4d3e;
+      cursor: pointer;
+      list-style: none;
+    }
+    .language summary::-webkit-details-marker { display: none; }
+    .language summary:hover, .language[open] summary { background: #eee5db; }
+    .language svg { width: 20px; height: 20px; }
+    .language-options {
+      position: absolute;
+      top: calc(100% + 6px);
+      right: 0;
+      z-index: 10;
+      width: 140px;
+      margin: 0;
+      padding: 5px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: #fffcf8;
+    }
+    .language-options label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 40px;
+      padding: 8px;
+      border-radius: 2px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .language-options label:hover { background: #eee5db; }
+    .language-options input { margin: 0; accent-color: var(--accent); }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 208px minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .tabs {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      max-height: calc(100dvh - 150px);
+      min-height: 320px;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      scrollbar-width: thin;
+      scrollbar-color: #c6b5a3 transparent;
+      padding: 2px 8px 2px 2px;
+    }
+
+    .tab {
+      display: flex;
+      flex: 0 0 auto;
+      align-items: center;
+      gap: 13px;
+      width: 100%;
+      min-height: 53px;
+      padding: 7px 12px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: #eee5db;
+      color: #5d4d3e;
+      text-align: left;
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 140ms ease, border-color 140ms ease;
+    }
+
+    .tab img {
+      display: block;
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+      object-fit: contain;
+      image-rendering: pixelated;
+    }
+
+    .tab span { font-size: 14px; font-weight: 500; white-space: nowrap; }
+    .tab[aria-selected="true"] {
+      background: #ddc9b4;
+      border-color: #a28263;
+      color: #493522;
+    }
+    .tab[aria-selected="true"] span { font-weight: 700; }
+
+    @media (hover: hover) {
+      .tab:hover { background: #e6d8c9; border-color: #b69e85; }
+      .tab[aria-selected="true"]:hover { background: #d7c0a8; }
+    }
+
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    .content {
+      min-width: 0;
+      min-height: max(480px, calc(100dvh - 150px));
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: #fffcf8;
+    }
+    .data-status { margin: 20px; font-size: 14px; line-height: 1.8; }
+    .panel { min-height: inherit; padding: 20px; }
+    .panel-title {
+      margin: 0 0 20px;
+      font-size: clamp(19px, calc(2.4vw - 3px), 23px);
+      font-weight: 650;
+      line-height: 1.4;
+    }
+    .gift-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      font-size: 14px;
+    }
+    .gift-table th, .gift-table td {
+      height: 64px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      text-align: left;
+      vertical-align: middle;
+      overflow-wrap: anywhere;
+    }
+    .gift-table th {
+      width: 164px;
+      background: #eee5db;
+      font-weight: 500;
+      word-break: keep-all;
+    }
+    .gift-table tr:nth-child(n + 3) th {
+      background: color-mix(in srgb, #eee5db 50%, white);
+    }
+    .gift-table td { line-height: 2; }
+    .gift-item { white-space: normal; }
+    .gift-icon {
+      width: 18px;
+      height: 18px;
+      margin-right: 3px;
+      object-fit: contain;
+      vertical-align: -4px;
+      image-rendering: pixelated;
+    }
+    .gift-note { color: #77685a; font-size: .9em; }
+    .gift-references { margin: 14px 0 0; color: #77685a; font-size: 11px; line-height: 1.8; }
+    .gift-references a { color: inherit; text-underline-offset: 3px; }
+
+    .site-footer { margin-top: 16px; text-align: right; font-size: 11px; color: #77685a; }
+    .site-footer a { color: inherit; text-underline-offset: 3px; }
+
+    @media (max-width: 767px) {
+      .site { width: calc(100% - 24px); margin-top: 24px; }
+      .site-header { margin: 0 2px 16px; }
+      h1 { font-size: 18px; }
+      .layout { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+      .tabs {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 6px;
+        max-height: none;
+        min-height: 0;
+        overflow: visible;
+        padding: 0;
+      }
+      .tab {
+        aspect-ratio: 1 / 1;
+        min-height: 0;
+        min-width: 0;
+        flex-direction: column;
+        justify-content: center;
+        gap: 6px;
+        padding: 5px 2px;
+        text-align: center;
+      }
+      .tab img { width: 42%; height: auto; aspect-ratio: 1; }
+      .tab span { font-size: clamp(10px, 2.9vw, 14px); letter-spacing: -.45px; }
+      .content { min-height: 420px; }
+      .panel { padding: 12px; }
+      .gift-table { font-size: 12px; }
+      .gift-table th, .gift-table td { padding: 10px; }
+      .gift-table th { width: 128px; }
+      .site-footer { font-size: 10px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="site">
+    <header class="site-header">
+      <h1>Stardew Valley Gift Strategies</h1>
+      <span>Characters 34</span>
+      <details class="language">
+        <summary aria-label="언어 선택" title="언어 선택">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle>
+            <ellipse cx="12" cy="12" rx="4" ry="9"></ellipse>
+            <path d="M3 12h18"></path>
+          </svg>
+        </summary>
+        <fieldset class="language-options">
+          <legend class="sr-only">인물 이름 언어</legend>
+          <label lang="ko"><input type="radio" name="language" value="ko" checked>한국어</label>
+          <label lang="en"><input type="radio" name="language" value="en">English</label>
+        </fieldset>
+      </details>
+    </header>
+    <div class="layout">
+      <nav class="tabs" role="tablist" aria-label="인물 선택" aria-orientation="vertical">
+        <button type="button" class="tab" id="tab-Abigail" role="tab" aria-controls="panel-Abigail" aria-selected="true" tabindex="0" data-panel="./contents/Abigail.html"><img src="images/portraits/Abigail.png" alt="" width="64" height="64" draggable="false"><span lang="ko">애비게일</span><span lang="en" hidden>Abigail</span></button>
+        <button type="button" class="tab" id="tab-Alex" role="tab" aria-controls="panel-Alex" aria-selected="false" tabindex="-1" data-panel="./contents/Alex.html"><img src="images/portraits/Alex.png" alt="" width="64" height="64" draggable="false"><span lang="ko">알렉스</span><span lang="en" hidden>Alex</span></button>
+        <button type="button" class="tab" id="tab-Elliott" role="tab" aria-controls="panel-Elliott" aria-selected="false" tabindex="-1" data-panel="./contents/Elliott.html"><img src="images/portraits/Elliott.png" alt="" width="64" height="64" draggable="false"><span lang="ko">엘리엇</span><span lang="en" hidden>Elliott</span></button>
+        <button type="button" class="tab" id="tab-Emily" role="tab" aria-controls="panel-Emily" aria-selected="false" tabindex="-1" data-panel="./contents/Emily.html"><img src="images/portraits/Emily.png" alt="" width="64" height="64" draggable="false"><span lang="ko">에밀리</span><span lang="en" hidden>Emily</span></button>
+        <button type="button" class="tab" id="tab-Haley" role="tab" aria-controls="panel-Haley" aria-selected="false" tabindex="-1" data-panel="./contents/Haley.html"><img src="images/portraits/Haley.png" alt="" width="64" height="64" draggable="false"><span lang="ko">헤일리</span><span lang="en" hidden>Haley</span></button>
+        <button type="button" class="tab" id="tab-Harvey" role="tab" aria-controls="panel-Harvey" aria-selected="false" tabindex="-1" data-panel="./contents/Harvey.html"><img src="images/portraits/Harvey.png" alt="" width="64" height="64" draggable="false"><span lang="ko">하비</span><span lang="en" hidden>Harvey</span></button>
+        <button type="button" class="tab" id="tab-Leah" role="tab" aria-controls="panel-Leah" aria-selected="false" tabindex="-1" data-panel="./contents/Leah.html"><img src="images/portraits/Leah.png" alt="" width="64" height="64" draggable="false"><span lang="ko">레아</span><span lang="en" hidden>Leah</span></button>
+        <button type="button" class="tab" id="tab-Maru" role="tab" aria-controls="panel-Maru" aria-selected="false" tabindex="-1" data-panel="./contents/Maru.html"><img src="images/portraits/Maru.png" alt="" width="64" height="64" draggable="false"><span lang="ko">마루</span><span lang="en" hidden>Maru</span></button>
+        <button type="button" class="tab" id="tab-Penny" role="tab" aria-controls="panel-Penny" aria-selected="false" tabindex="-1" data-panel="./contents/Penny.html"><img src="images/portraits/Penny.png" alt="" width="64" height="64" draggable="false"><span lang="ko">페니</span><span lang="en" hidden>Penny</span></button>
+        <button type="button" class="tab" id="tab-Sam" role="tab" aria-controls="panel-Sam" aria-selected="false" tabindex="-1" data-panel="./contents/Sam.html"><img src="images/portraits/Sam.png" alt="" width="64" height="64" draggable="false"><span lang="ko">샘</span><span lang="en" hidden>Sam</span></button>
+        <button type="button" class="tab" id="tab-Sebastian" role="tab" aria-controls="panel-Sebastian" aria-selected="false" tabindex="-1" data-panel="./contents/Sebastian.html"><img src="images/portraits/Sebastian.png" alt="" width="64" height="64" draggable="false"><span lang="ko">세바스찬</span><span lang="en" hidden>Sebastian</span></button>
+        <button type="button" class="tab" id="tab-Shane" role="tab" aria-controls="panel-Shane" aria-selected="false" tabindex="-1" data-panel="./contents/Shane.html"><img src="images/portraits/Shane.png" alt="" width="64" height="64" draggable="false"><span lang="ko">셰인</span><span lang="en" hidden>Shane</span></button>
+        <button type="button" class="tab" id="tab-Caroline" role="tab" aria-controls="panel-Caroline" aria-selected="false" tabindex="-1" data-panel="./contents/Caroline.html"><img src="images/portraits/Caroline.png" alt="" width="64" height="64" draggable="false"><span lang="ko">캐롤라인</span><span lang="en" hidden>Caroline</span></button>
+        <button type="button" class="tab" id="tab-Clint" role="tab" aria-controls="panel-Clint" aria-selected="false" tabindex="-1" data-panel="./contents/Clint.html"><img src="images/portraits/Clint.png" alt="" width="64" height="64" draggable="false"><span lang="ko">클린트</span><span lang="en" hidden>Clint</span></button>
+        <button type="button" class="tab" id="tab-Demetrius" role="tab" aria-controls="panel-Demetrius" aria-selected="false" tabindex="-1" data-panel="./contents/Demetrius.html"><img src="images/portraits/Demetrius.png" alt="" width="64" height="64" draggable="false"><span lang="ko">드미트리우스</span><span lang="en" hidden>Demetrius</span></button>
+        <button type="button" class="tab" id="tab-Evelyn" role="tab" aria-controls="panel-Evelyn" aria-selected="false" tabindex="-1" data-panel="./contents/Evelyn.html"><img src="images/portraits/Evelyn.png" alt="" width="64" height="64" draggable="false"><span lang="ko">에블린</span><span lang="en" hidden>Evelyn</span></button>
+        <button type="button" class="tab" id="tab-George" role="tab" aria-controls="panel-George" aria-selected="false" tabindex="-1" data-panel="./contents/George.html"><img src="images/portraits/George.png" alt="" width="64" height="64" draggable="false"><span lang="ko">조지</span><span lang="en" hidden>George</span></button>
+        <button type="button" class="tab" id="tab-Gus" role="tab" aria-controls="panel-Gus" aria-selected="false" tabindex="-1" data-panel="./contents/Gus.html"><img src="images/portraits/Gus.png" alt="" width="64" height="64" draggable="false"><span lang="ko">거스</span><span lang="en" hidden>Gus</span></button>
+        <button type="button" class="tab" id="tab-Jas" role="tab" aria-controls="panel-Jas" aria-selected="false" tabindex="-1" data-panel="./contents/Jas.html"><img src="images/portraits/Jas.png" alt="" width="64" height="64" draggable="false"><span lang="ko">재스</span><span lang="en" hidden>Jas</span></button>
+        <button type="button" class="tab" id="tab-Jodi" role="tab" aria-controls="panel-Jodi" aria-selected="false" tabindex="-1" data-panel="./contents/Jodi.html"><img src="images/portraits/Jodi.png" alt="" width="64" height="64" draggable="false"><span lang="ko">조디</span><span lang="en" hidden>Jodi</span></button>
+        <button type="button" class="tab" id="tab-Kent" role="tab" aria-controls="panel-Kent" aria-selected="false" tabindex="-1" data-panel="./contents/Kent.html"><img src="images/portraits/Kent.png" alt="" width="64" height="64" draggable="false"><span lang="ko">켄트</span><span lang="en" hidden>Kent</span></button>
+        <button type="button" class="tab" id="tab-Lewis" role="tab" aria-controls="panel-Lewis" aria-selected="false" tabindex="-1" data-panel="./contents/Lewis.html"><img src="images/portraits/Lewis.png" alt="" width="64" height="64" draggable="false"><span lang="ko">루이스</span><span lang="en" hidden>Lewis</span></button>
+        <button type="button" class="tab" id="tab-Linus" role="tab" aria-controls="panel-Linus" aria-selected="false" tabindex="-1" data-panel="./contents/Linus.html"><img src="images/portraits/Linus.png" alt="" width="64" height="64" draggable="false"><span lang="ko">라이너스</span><span lang="en" hidden>Linus</span></button>
+        <button type="button" class="tab" id="tab-Marnie" role="tab" aria-controls="panel-Marnie" aria-selected="false" tabindex="-1" data-panel="./contents/Marnie.html"><img src="images/portraits/Marnie.png" alt="" width="64" height="64" draggable="false"><span lang="ko">마니</span><span lang="en" hidden>Marnie</span></button>
+        <button type="button" class="tab" id="tab-Pam" role="tab" aria-controls="panel-Pam" aria-selected="false" tabindex="-1" data-panel="./contents/Pam.html"><img src="images/portraits/Pam.png" alt="" width="64" height="64" draggable="false"><span lang="ko">팸</span><span lang="en" hidden>Pam</span></button>
+        <button type="button" class="tab" id="tab-Pierre" role="tab" aria-controls="panel-Pierre" aria-selected="false" tabindex="-1" data-panel="./contents/Pierre.html"><img src="images/portraits/Pierre.png" alt="" width="64" height="64" draggable="false"><span lang="ko">피에르</span><span lang="en" hidden>Pierre</span></button>
+        <button type="button" class="tab" id="tab-Robin" role="tab" aria-controls="panel-Robin" aria-selected="false" tabindex="-1" data-panel="./contents/Robin.html"><img src="images/portraits/Robin.png" alt="" width="64" height="64" draggable="false"><span lang="ko">로빈</span><span lang="en" hidden>Robin</span></button>
+        <button type="button" class="tab" id="tab-Vincent" role="tab" aria-controls="panel-Vincent" aria-selected="false" tabindex="-1" data-panel="./contents/Vincent.html"><img src="images/portraits/Vincent.png" alt="" width="64" height="64" draggable="false"><span lang="ko">빈센트</span><span lang="en" hidden>Vincent</span></button>
+        <button type="button" class="tab" id="tab-Willy" role="tab" aria-controls="panel-Willy" aria-selected="false" tabindex="-1" data-panel="./contents/Willy.html"><img src="images/portraits/Willy.png" alt="" width="64" height="64" draggable="false"><span lang="ko">윌리</span><span lang="en" hidden>Willy</span></button>
+        <button type="button" class="tab" id="tab-Wizard" role="tab" aria-controls="panel-Wizard" aria-selected="false" tabindex="-1" data-panel="./contents/Wizard.html"><img src="images/portraits/Wizard.png" alt="" width="64" height="64" draggable="false"><span lang="ko">마법사</span><span lang="en" hidden>Wizard</span></button>
+        <button type="button" class="tab" id="tab-Sandy" role="tab" aria-controls="panel-Sandy" aria-selected="false" tabindex="-1" data-panel="./contents/Sandy.html"><img src="images/portraits/Sandy.png" alt="" width="64" height="64" draggable="false"><span lang="ko">샌디</span><span lang="en" hidden>Sandy</span></button>
+        <button type="button" class="tab" id="tab-Krobus" role="tab" aria-controls="panel-Krobus" aria-selected="false" tabindex="-1" data-panel="./contents/Krobus.html"><img src="images/portraits/Krobus.png" alt="" width="64" height="64" draggable="false"><span lang="ko">크로버스</span><span lang="en" hidden>Krobus</span></button>
+        <button type="button" class="tab" id="tab-Leo" role="tab" aria-controls="panel-Leo" aria-selected="false" tabindex="-1" data-panel="./contents/Leo.html"><img src="images/portraits/Leo.png" alt="" width="64" height="64" draggable="false"><span lang="ko">레오</span><span lang="en" hidden>Leo</span></button>
+        <button type="button" class="tab" id="tab-Dwarf" role="tab" aria-controls="panel-Dwarf" aria-selected="false" tabindex="-1" data-panel="./contents/Dwarf.html"><img src="images/portraits/Dwarf.png" alt="" width="64" height="64" draggable="false"><span lang="ko">드워프</span><span lang="en" hidden>Dwarf</span></button>
+      </nav>
+      <div class="content" id="content" aria-busy="true"><p class="data-status" role="status">데이터를 불러오는 중입니다…</p></div>
+    </div>
+    <footer class="site-footer">
+      <span id="portrait-credit" lang="ko">초상화</span> © ConcernedApe · <a href="https://stardewvalley.fandom.com/wiki/Category:Character_images" target="_blank" rel="noopener noreferrer">Stardew Valley Wiki</a>
+    </footer>
+    <noscript>인물 탭을 사용하려면 브라우저에서 JavaScript를 활성화해 주세요.</noscript>
+  </main>
+  <script src="./app.js" defer></script>
+</body>
+</html>
