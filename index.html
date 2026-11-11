@@ -168,7 +168,7 @@
     .gift-table {
       width: 100%;
       border-collapse: collapse;
-      table-layout: fixed;
+      table-layout: auto;
       font-size: 14px;
     }
     .gift-table th, .gift-table td {
@@ -180,7 +180,8 @@
       overflow-wrap: anywhere;
     }
     .gift-table th {
-      width: 164px;
+      width: 1%;
+      white-space: nowrap;
       background: #eee5db;
       font-weight: 500;
       word-break: keep-all;
@@ -235,7 +236,6 @@
       .panel { padding: 12px; }
       .gift-table { font-size: 12px; }
       .gift-table th, .gift-table td { padding: 10px; }
-      .gift-table th { width: 128px; }
       .site-footer { font-size: 10px; }
     }
 
